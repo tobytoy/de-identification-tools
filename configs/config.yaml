@@ -1,0 +1,23 @@
+defaults:
+  - paths: default
+  - dataset: motc_case2
+  - engine: native
+  - task: audit
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+  - _self_
+
+project_name: de-identification-tools
+
+logging:
+  level: INFO
+  rich_tracebacks: true
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ${paths.logs_dir}/${task.name}/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: ${paths.logs_dir}/multirun/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${hydra.job.num}_${task.name}

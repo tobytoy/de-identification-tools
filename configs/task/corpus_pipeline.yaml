@@ -1,0 +1,8 @@
+name: corpus_pipeline
+raw_root: ${dataset.raw_root}
+cleaned_md_dir: ${dataset.processed_root}/cleaned_md
+output_pdf_dir: ${dataset.processed_root}/rendered_pdf
+reports_dir: ${dataset.reports_root}
+only: [] # 例：["08_中央氣象署", "04_公路局"]；空清單代表全部分組
+no_pdf: true # 預設僅產出 cleaned_md 與統計；設為 false 則以 Playwright 渲染 PDF
+max_chars_per_pdf: 400000

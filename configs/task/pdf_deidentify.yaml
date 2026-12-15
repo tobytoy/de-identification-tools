@@ -1,0 +1,8 @@
+name: pdf_deidentify
+# 可指定單一 PDF 檔案或資料夾（支援遞迴掃描）
+input_path: ${dataset.pdf_source_dir}
+output_dir: ${dataset.processed_root}/pdf_${task.mode}
+mode: clean-text # clean-text（純文字 Markdown）或 redact（原地刪除個資輸出 PDF）
+max_pages: 0     # 0 = 處理全部頁數
+max_files: 0     # 0 = 處理全部檔案
+blackout: false  # 僅 mode=redact 有效：true 為純黑框塗黑

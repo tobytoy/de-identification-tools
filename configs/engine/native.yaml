@@ -1,0 +1,2 @@
+name: native
+salt: ${oc.env:PII_HMAC_SALT,DEID-NATIVE-SYNTH-2026}

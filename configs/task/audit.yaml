@@ -1,0 +1,5 @@
+name: audit
+input_dir: ${dataset.pdf_source_dir}
+output_json: ${dataset.reports_root}/pdf_audit_${now:%Y%m%d_%H%M%S}.json
+workers: 8
+max_files: 0 # 0 = 掃描全部；設定正整數可快速抽樣測試

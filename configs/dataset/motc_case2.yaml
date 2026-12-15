@@ -1,0 +1,15 @@
+name: 主權AI訓練語料_案由二
+raw_root: ${paths.raw_dir}/${dataset.name}
+interim_root: ${paths.interim_dir}/${dataset.name}
+processed_root: ${paths.processed_dir}/${dataset.name}
+reports_root: ${paths.reports_dir}/${dataset.name}
+
+# 預設 PDF 來源資料夾（供 audit / pdf_deidentify 使用）
+pdf_source_dir: ${dataset.raw_root}/研究報告與出版品整合/運研所_未上架研究報告PDF
+
+# 四大語料來源子目錄（供 corpus_pipeline 使用）
+corpus_raw_dirs:
+  - 新聞稿整合
+  - 非新聞QA與教學整合
+  - 法規語料整合
+  - 觀光文化語料整合

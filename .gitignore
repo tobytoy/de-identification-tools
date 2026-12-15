@@ -221,3 +221,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =====================================================================
+# Data & Output Isolation (NEVER commit raw data, PDFs, or PII outputs)
+# =====================================================================
+data/
+input/
+output/
+output_pdf/
+output_md/
+output_json/
+cleaned_md/
+reports/
+*.pdf
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.json
+*.jsonl
+*.parquet
+
+# the input data 
+datas/
+
+# Hydra & execution logs (local only, never commit)
+logs/
+outputs/
+multirun/
+*.log
+
+
+

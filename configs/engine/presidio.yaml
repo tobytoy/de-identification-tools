@@ -1,0 +1,3 @@
+name: presidio
+salt: ${oc.env:PII_HMAC_SALT,MOTC-TAIC-PRESIDIO-2026}
+use_spacy_ner: false

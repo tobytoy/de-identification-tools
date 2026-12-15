@@ -1,0 +1,7 @@
+root_dir: ${hydra:runtime.cwd}
+datas_dir: ${paths.root_dir}/datas
+raw_dir: ${paths.datas_dir}/01_raw
+interim_dir: ${paths.datas_dir}/02_interim
+processed_dir: ${paths.datas_dir}/03_processed
+reports_dir: ${paths.datas_dir}/04_reports
+logs_dir: ${paths.root_dir}/logs

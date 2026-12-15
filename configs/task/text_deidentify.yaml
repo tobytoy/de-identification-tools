@@ -1,0 +1,6 @@
+name: text_deidentify
+# 可指定單一文字/MD 檔或資料夾
+input_path: null
+output_path: ${dataset.processed_root}/text_deidentified
+glob_pattern: "*.md"
+demo: false # true 時直接執行內建繁中個資範例測試
