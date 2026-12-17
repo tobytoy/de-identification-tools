@@ -36,6 +36,7 @@ if str(SRC_DIR) not in sys.path:
 from logger import DualConsole, setup_dual_logger
 from pdf_audit import audit_one_pdf
 from pdf_deidentify import extract_clean_text, redact_pdf_inplace
+from pdf_ocr_merge import repair_and_merge_folder
 from pii_native import SyntheticPIIAnonymizer
 from pii_presidio import PresidioTaiwanAnonymizer
 
@@ -421,11 +422,63 @@ def run_corpus_pipeline(cfg: DictConfig, logger, console: DualConsole) -> None:
     logger.info(f"隱私合成取代統計（僅計次、無原個資）：{dict(anon.counts)}")
 
 
+# =====================================================================
+# Task 5: 老舊 PDF 編碼修復（PP-OCRv5）與多檔合併為單一可搜尋雙層 PDF
+# =====================================================================
+def run_pdf_ocr_merge(cfg: DictConfig, logger, console: DualConsole) -> None:
+    input_dir = Path(cfg.task.input_dir)
+    output_pdf = Path(cfg.task.output_pdf)
+    cache_dir = Path(cfg.task.cache_dir)
+    workers = int(cfg.task.get("workers", 4))
+    dpi = int(cfg.task.get("dpi", 300))
+    bg_dpi = int(cfg.task.get("bg_dpi", 120))
+    jpg_quality = int(cfg.task.get("jpg_quality", 65))
+    font_file = str(cfg.task.get("font_file", "/mnt/c/Windows/Fonts/msjh.ttc"))
+    title = str(cfg.task.get("title", output_pdf.stem))
+
+    logger.info(
+        f"啟動老舊 PDF 編碼修復與合併：來源=[path]{input_dir}[/path] | 輸出=[path]{output_pdf}[/path] | workers={workers}, dpi={dpi}, bg_dpi={bg_dpi}"
+    )
+
+    def _cb(done: int, total: int, meta: dict[str, Any]) -> None:
+        if done % 20 == 0 or done == total:
+            tag = "快取" if meta.get("from_cache") else f"{meta['elapsed_sec']}s"
+            logger.info(
+                f"進度 {done}/{total} | {meta['source']} (OCR={meta['ocr_pages']}p, 保留={meta['kept_pages']}p, {tag})"
+            )
+
+    summary = repair_and_merge_folder(
+        input_dir=input_dir,
+        output_pdf=output_pdf,
+        cache_dir=cache_dir,
+        title=title,
+        dpi=dpi,
+        bg_dpi=bg_dpi,
+        jpg_quality=jpg_quality,
+        workers=workers,
+        font_file=font_file,
+        progress_cb=_cb,
+    )
+
+    table = Table(title=f"PDF 修復與合併驗收摘要（{title}）", header_style="bold cyan")
+    table.add_column("項目", style="bold")
+    table.add_column("結果", justify="right", style="green")
+    table.add_row("來源檔案 / 總頁數", f"{summary['source_files']:,} 檔 / {summary['total_pages']:,} 頁")
+    table.add_row("OCR 修復頁 / 保留原頁", f"{summary['ocr_pages']:,} 頁 / {summary['kept_pages']:,} 頁")
+    table.add_row("合併後大小", f"{summary['size_mb']} MB")
+    table.add_row("PyMuPDF / pypdf 抽取字數", f"{summary['pymupdf_chars']:,} / {summary['pypdf_chars']:,}")
+    table.add_row("異常亂碼字元數", f"{summary['weird_chars']}")
+    table.add_row("cl100k / o200k Tokens", f"{summary['tokens_cl100k']:,} / {summary['tokens_o200k']:,}")
+    table.add_row("總耗時", f"{summary['elapsed_sec']}s")
+    console.print(table)
+
+
 TASK_REGISTRY = {
     "audit": run_audit,
     "pdf_deidentify": run_pdf_deidentify,
     "text_deidentify": run_text_deidentify,
     "corpus_pipeline": run_corpus_pipeline,
+    "pdf_ocr_merge": run_pdf_ocr_merge,
 }
 
 

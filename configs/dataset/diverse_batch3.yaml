@@ -1,0 +1,7 @@
+name: 多元語料擴充_第三批
+raw_root: ${paths.raw_dir}/${dataset.name}
+interim_root: ${paths.interim_dir}/${dataset.name}
+processed_root: ${paths.processed_dir}/${dataset.name}
+reports_root: ${paths.reports_dir}/${dataset.name}
+
+pdf_source_dir: ${dataset.raw_root}

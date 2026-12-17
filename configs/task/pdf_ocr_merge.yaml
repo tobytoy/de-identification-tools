@@ -1,0 +1,10 @@
+name: pdf_ocr_merge
+input_dir: ${paths.raw_dir}/交通年鑑_TAIC修復/099年度
+output_pdf: ${paths.root_dir}/TMP/編碼問題/處理完成_交通年鑑/交通部99年度交通年鑑_修復合併版.pdf
+cache_dir: ${paths.interim_dir}/pdf_ocr_cache/099年度
+title: 交通部99年度交通年鑑
+dpi: 300
+bg_dpi: 120
+jpg_quality: 65
+workers: 4
+font_file: /mnt/c/Windows/Fonts/msjh.ttc

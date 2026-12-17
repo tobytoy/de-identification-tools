@@ -239,6 +239,7 @@ reports/
 *.xls
 *.zip
 *.json
+!assets/tounicode_cid_map.json
 *.jsonl
 *.parquet
 
@@ -251,5 +252,5 @@ outputs/
 multirun/
 *.log
 
-
+TMP/
 
